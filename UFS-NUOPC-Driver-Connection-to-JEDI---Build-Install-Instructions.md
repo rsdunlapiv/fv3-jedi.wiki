@@ -2,10 +2,18 @@ Specific settings below are for **NOAA/Hera**, although the basic procedure shou
 
 ## Build/Install HPC Stack
 
-Load modules:
+Setup environment for Intel:
 ```bash
 module purge
 module load intel/18.0.5.274 impi/2018.4.274 cmake/3.16.1
+
+setenv CMAKE_C_COMPILER mpiicc
+setenv CMAKE_CXX_COMPILER mpiicpc
+setenv CMAKE_Fortran_COMPILER mpiifort
+setenv CMAKE_Platform linux.intel
+setenv CC icc
+setenv CXX icpc
+setenv FC ifort
 ```
 
 Clone hpc-stack:
