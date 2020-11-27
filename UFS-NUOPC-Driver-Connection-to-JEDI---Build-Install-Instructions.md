@@ -18,8 +18,11 @@ setenv FC ifort
 
 Clone hpc-stack:
 ```bash
+mkdir root  # create an empty root directory somewhere
+setenv $MYROOT /path/to/root  # set for convenience
 git clone https://github.com/noaa-emc/hpc-stack.git
 cd hpc-stack
+setenv $HPCSTACK $MYROOT/hpc-stack
 ```
 
 Set compiler/mpi in `config/config_custom.sh`:
@@ -45,8 +48,14 @@ Build the stack:
 
 ## Build/Install UFS Weather Model
 
+Set location of ESMF mk file:
+```bash
+setenv ESMFMKFILE $HPCSTACK/install-intel/lib/esmf.mk
+```
+
 Clone the code (currently on a fork):
 ```bash 
+cd $MYROOT  # go back to your root directory
 git clone -b jedi-ufs --recurse-submodules https://github.com/rsdunlapiv/ufs-weather-model.git
 ```
 
