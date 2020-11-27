@@ -45,5 +45,11 @@ Build the stack:
 
 ## Build/Install UFS Weather Model
 
+Clone the code (currently on a fork):
+```bash 
+git clone -b jedi-ufs --recurse-submodules https://github.com/rsdunlapiv/ufs-weather-model.git
+```
+
+
 ## Build/Install FV3-JEDI Bundle
 
