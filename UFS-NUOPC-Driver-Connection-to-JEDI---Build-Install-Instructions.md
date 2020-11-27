@@ -16,13 +16,18 @@ setenv CXX icpc
 setenv FC ifort
 ```
 
+Create a root working directory:
+```
+mkdir root
+setenv MYROOT /path/to/root
+cd root
+```
+
 Clone hpc-stack:
 ```bash
-mkdir root  # create an empty root directory somewhere
-setenv $MYROOT /path/to/root  # set for convenience
 git clone https://github.com/noaa-emc/hpc-stack.git
 cd hpc-stack
-setenv $HPCSTACK $MYROOT/hpc-stack
+setenv $HPCSTACK $MYROOT/hpc-stack  # set for reference later
 ```
 
 Set compiler/mpi in `config/config_custom.sh`:
