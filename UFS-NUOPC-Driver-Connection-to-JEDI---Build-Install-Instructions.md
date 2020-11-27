@@ -57,12 +57,21 @@ Set location of ESMF mk file:
 ```bash
 setenv ESMFMKFILE $HPCSTACK/install-intel/lib/esmf.mk
 ```
-
 Clone the code (currently on a fork):
 ```bash 
 cd $MYROOT  # go back to your root directory
 git clone -b jedi-ufs --recurse-submodules https://github.com/rsdunlapiv/ufs-weather-model.git
 ```
+
+Build:
+```bash
+cd ufs-weather-model
+mkdir build-intel
+cd build-intel
+cmake -DDEBUG=TRUE -DCCPP=ON -DSUITES=FV3_GFS_v15p2,FV3_GFS_v15p2_no_nsst -DMPI=ON -DSTATIC=ON -DOPENMP=OFF -DNETCDF_DIR=$HPCSTACK/install-intel -DCMAKE_PREFIX_PATH=$HPCSTACK/install-intel -DCMAKE_INSTALL_PREFIX=$PWD/install ..
+make -j12 install
+```
+
 
 
 ## Build/Install FV3-JEDI Bundle
