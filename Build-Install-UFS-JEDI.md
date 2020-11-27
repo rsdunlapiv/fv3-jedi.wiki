@@ -1,3 +1,5 @@
+Specific settings below are for **NOAA/Hera**, although the basic procedure should work on other platforms.
+
 ## Build/Install HPC Stack
 
 ```bash
