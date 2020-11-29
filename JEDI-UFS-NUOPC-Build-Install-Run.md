@@ -63,6 +63,11 @@ cd $MYROOT  # go back to your root directory
 git clone -b jedi-ufs --recurse-submodules https://github.com/rsdunlapiv/ufs-weather-model.git
 ```
 
+Turn off UPP by editing `ufs-weather-model/cmake/configure_linux.intel.cmake`:
+```
+set(INLINE_POST     OFF CACHE BOOL "Enable inline post" FORCE)
+```
+
 Build:
 ```bash
 cd ufs-weather-model
