@@ -81,3 +81,17 @@ make -j12 install
 
 ## Build/Install FV3-JEDI Bundle
 
+Clone:
+```bash
+cd $MYROOT
+git clone https://github.com/JCSDA/fv3-bundle.git
+```
+
+Build:
+```bash
+cd fv3-bundle
+mkdir build-intel
+cd build-intel
+$HPCSTACK/install-intel/bin/ecbuild -DFV3_FORECAST_MODEL=UFS -DFV3LM_PRECISION=DOUBLE -DFV3_PRECISION=DOUBLE -DSKIP_LARGE_TESTS=FALSE -DCMAKE_BUILD_TYPE=debug -DBUNDLE_SKIP_ECKIT=OFF -DCMAKE_PREFIX_PATH="$HPCSTACK/install-intel;$MYROOT/ufs-weather-model/build-intel/install/lib/cmake" ..
+make -j12
+```
