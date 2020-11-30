@@ -84,7 +84,7 @@ make -j12 install
 Clone:
 ```bash
 cd $MYROOT
-git clone https://github.com/JCSDA/fv3-bundle.git
+git clone -b feature/ufs https://github.com/rsdunlapiv/fv3-bundle.git
 ```
 
 Build:
